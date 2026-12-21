@@ -42,7 +42,8 @@ the boot menu, and install the ArtCraft Launcher (alpha creative apps). A "no" i
 
 ## Snapshots and backups
 
-- **System:** snapper snapshots `/` before and after every package change (see *If something breaks*).
+- **System:** snapper snapshots `/` before and after every package change (see *If something breaks*). The newest 30 or
+  so stay; older ones are deleted automatically.
 - **Boot menu (optional):** [grub-btrfs](https://github.com/Antynea/grub-btrfs) adds a **Fedora snapshots** submenu to
   GRUB, so you can start the system as it was before an update even when it no longer boots normally.
 - **Your files (optional):** hourly snapshots of `/home`, 12 hourly and 7 daily kept. Restore a deleted or overwritten
