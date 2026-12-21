@@ -28,8 +28,9 @@ DNF_APPS=(ghostty kitty luciole-git dolphin ark okular gwenview kate kcalc kde-p
   signal-desktop heroic-games-launcher protonplus faugus-launcher mission-center)
 # Drives, network shares and devices in Dolphin: kio-extras (smb, nfs, sftp, mtp, afc for iPhones), kamera (cameras).
 # kio-fuse gives smb://, mtp:// etc. a real path so non-KDE apps (mpv, ...) can open files there too.
-# gvfs stays for the GTK apps (trash, recent files).
-DNF_STORAGE=(kio-extras kio-fuse kamera gvfs
+# gvfs stays for the GTK apps (trash, recent files). Pika Backup mounts smb:// through gvfs-smb and hands borg
+# the gvfs-fuse path under /run/user/$UID/gvfs, so it can't back up to a NAS without both.
+DNF_STORAGE=(kio-extras kio-fuse kamera gvfs gvfs-smb gvfs-fuse
   udisks2 udisks2-btrfs ntfs-3g exfatprogs dosfstools udftools hfsplus-tools btrfs-progs xfsprogs
   cifs-utils nfs-utils samba-client fuse-sshfs libimobiledevice-utils ifuse unrar)
 DNF_CLI=(git gh wget2-wget curl fastfetch btop bat eza fzf ripgrep fd-find zoxide unzip 7zip bash-completion plocate rsync ImageMagick)
@@ -52,7 +53,7 @@ DNF_PLASMA=(plasma-workspace plasma-desktop kwin plasma-systemsettings kscreen p
 # Replaced by the KDE apps above; removed once when an older install is migrated (see remove_replaced_apps).
 REPLACED_PACKAGES=(Thunar thunar-archive-plugin thunar-volman tumbler ffmpegthumbnailer file-roller qview papers
   gnome-text-editor gnome-calculator gnome-software gnome-software-fedora-langpacks gnome-disk-utility gparted xfce-polkit
-  vlc qt6ct gvfs-fuse gvfs-smb gvfs-nfs gvfs-mtp gvfs-afc gvfs-gphoto2 gvfs-archive)
+  vlc qt6ct gvfs-nfs gvfs-mtp gvfs-afc gvfs-gphoto2 gvfs-archive)
 # Only apps without an RPM in Fedora, RPM Fusion or Terra; everything else comes from dnf.
 FLATPAKS=(com.rtosta.zapzap com.bitwarden.desktop md.obsidian.Obsidian io.dbeaver.DBeaverCommunity
   org.localsend.localsend_app it.mijorus.gearlever org.gnome.World.PikaBackup)
