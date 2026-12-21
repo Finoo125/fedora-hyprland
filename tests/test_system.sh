@@ -33,6 +33,10 @@ assert_true "grub-btrfs writes to /boot/grub2"         grep -qx 'GRUB_BTRFS_GRUB
 assert_true "the running system is not a snapshot entry" grep -qx 'GRUB_BTRFS_IGNORE_SPECIFIC_PATH=("root")' <<<"$gb"
 assert_true "the config is valid bash" bash -n <<<"$gb"
 
+# Snapshots without a cleanup algorithm are never deleted.
+assert_eq "$(grep -c 'snapper\\ create' config/snapper.actions)" "$(grep -c 'snapper\\ create\\ -c\\ number\\ ' config/snapper.actions)" "every dnf snapshot is marked for cleanup"
+assert_eq "2" "$(grep -c 'snapper\\ create\\ -c\\ number\\ ' config/snapper.actions)" "dnf takes a snapshot before and after"
+
 ppd=$(tuned_ppd_conf)
 assert_eq "balanced=throughput-performance" "$(sed -n '/^\[profiles\]/,/^\[/p' <<<"$ppd" | grep '^balanced=')" "balanced runs at full speed on AC"
 assert_eq "balanced=balanced" "$(sed -n '/^\[battery\]/,$p' <<<"$ppd" | grep '^balanced=')" "balanced on battery is plain balanced, not balanced-battery"
