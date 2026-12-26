@@ -1,5 +1,17 @@
 # fedora-hyprland
 
+> **This project is finished and no longer maintained.** Its successor is
+> **[Noctalia Starter for Fedora](https://github.com/Finoo125/noctalia-starter-fedora)**: the same idea for Fedora 45, with a
+> full-screen installer, seven finished looks, and Umbriel, Hyprland or niri.
+>
+> **You use fedora-hyprland?** Upgrade to Fedora 45, then run the new project's
+> [install command](https://github.com/Finoo125/noctalia-starter-fedora#install). It takes your setup over:
+> [what it changes](https://github.com/Finoo125/noctalia-starter-fedora/blob/main/docs/everyday.md#moving-from-fedora-hyprland).
+>
+> **`update` stops with "Not possible to fast-forward"?** This project's history was replaced on 26 December 2026. This gets
+> the last version (it discards changes you made to files in that folder):
+> `git -C ~/.local/share/fedora-hyprland fetch && git -C ~/.local/share/fedora-hyprland reset --hard origin/main`
+
 One command turns a fresh **Fedora 44 Minimal** install into a complete **Hyprland + Noctalia v5** desktop,
 in the spirit of CachyOS's Hyprland/Noctalia edition, but on a stable Fedora base.
 
